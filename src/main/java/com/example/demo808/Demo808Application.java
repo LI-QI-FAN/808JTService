@@ -31,8 +31,8 @@ public class Demo808Application {
 					}
 				});
 
-		ChannelFuture future = bootstrap.bind(8080).sync();
-		System.out.println("JT808 server started at port 8080");
+		ChannelFuture future = bootstrap.bind(6608).sync();
+		System.out.println("JT808 server started at port 6608");
 		future.channel().closeFuture().sync();
 	}
 

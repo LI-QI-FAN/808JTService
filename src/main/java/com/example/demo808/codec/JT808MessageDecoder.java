@@ -1,7 +1,7 @@
 package com.example.demo808.codec;
 
-import com.example.demo808.util.DecoderUtil;
 import com.example.demo808.message.JT808Message;
+import com.example.demo808.util.DecoderUtil;
 import io.netty.buffer.ByteBuf;
 import io.netty.channel.ChannelHandlerContext;
 import io.netty.handler.codec.MessageToMessageDecoder;
@@ -16,6 +16,10 @@ public class JT808MessageDecoder extends MessageToMessageDecoder<ByteBuf> {
     protected void decode(ChannelHandlerContext ctx, ByteBuf frame, List<Object> out) {
 
         byte[] raw = new byte[frame.readableBytes()];
+
+        frame.getBytes(frame.readerIndex(), raw); // 不移动 readerIndex
+        System.out.println("[JT808 RAW] len=" + raw.length + " hex=" + toHex(raw));
+
         frame.readBytes(raw);
 
         // 1. 去 7E
@@ -60,4 +64,14 @@ public class JT808MessageDecoder extends MessageToMessageDecoder<ByteBuf> {
 
         out.add(msg);
     }
+
+
+    private static String toHex(byte[] bytes) {
+        StringBuilder sb = new StringBuilder(bytes.length * 3);
+        for (byte b : bytes) {
+            sb.append(String.format("%02X ", b));
+        }
+        return sb.toString().trim();
+    }
+
 }
